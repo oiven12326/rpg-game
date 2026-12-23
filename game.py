@@ -5,8 +5,15 @@
 
 import random
 import time
+import os
 
+# =====================================
+# FUNCTIONS
+# =====================================
 
+def clear_console():
+    os.system("cls" if os.name == "nt" else "clear")
+    
 # =====================================
 # ENTITIES + BOSSES
 # DND MONSTER BOOK INSPO
@@ -91,13 +98,12 @@ items = [
 # =====================================
 
 player_hp = 100
-inventory = []
 
 # =====================================
 # inventory
 # =====================================
 
-inventory
+inventory = {}
 
 # =====================================
 # START GAME + STORY
@@ -114,6 +120,8 @@ print("Dungeon => Get out")
 # =====================================
 
 while True:
+    
+    clear_console()
 
     actions = input("""
     [r] Look around
@@ -136,17 +144,19 @@ while True:
 
         if chance <= 70:
             print("You found nothing.")
+            time.sleep(1.5)
 
         elif chance <= 95:
             print("You found an item!")
-
             found_item = random.choice(items)
-
             print(found_item["name"])
             print(found_item["buffs"])
+            inventory.update(found_item)
+            time.sleep(1.5)
 
         else:
             print("You found a chest!")
+            time.sleep(1.5)
 
 
     # Interaction
@@ -160,12 +170,19 @@ while True:
 
         if chance <= 80:
             print("You found nothing.")
+            time.sleep(1.5)
 
         elif chance <= 99:
             print("You found an item!")
+            found_item = random.choice(items)
+            print(found_item["name"])
+            print(found_item["buffs"])
+            inventory.update(found_item)
+            time.sleep(1.5)
 
         else:
             print("You found a treasure!")
+            time.sleep(1.5)
 
 
     # Inventory
@@ -176,17 +193,18 @@ while True:
 
         if len(inventory) == 0:
             print("Your inventory is empty.")
+            time.sleep(1.5)
 
         else:
-            for item in inventory:
-                print(item)
-
+                print(inventory)
+                
 
     # Exit game
 
     elif actions == "x":
 
         print("You left the dungeon.")
+        time.sleep(1.5)
         break
 
 
@@ -195,6 +213,7 @@ while True:
     else:
 
         print("Invalid input. Try again.")
+        time.sleep(1.5)
 
 
 # =====================================
