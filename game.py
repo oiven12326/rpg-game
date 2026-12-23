@@ -13,7 +13,8 @@ import os
 
 def clear_console():
     os.system("cls" if os.name == "nt" else "clear")
-    
+
+
 # =====================================
 # ENTITIES + BOSSES
 # DND MONSTER BOOK INSPO
@@ -99,11 +100,13 @@ items = [
 
 player_hp = 100
 
+
 # =====================================
-# inventory
+# INVENTORY
 # =====================================
 
-inventory = {}
+inventory = []
+
 
 # =====================================
 # START GAME + STORY
@@ -120,7 +123,7 @@ print("Dungeon => Get out")
 # =====================================
 
 while True:
-    
+
     clear_console()
 
     actions = input("""
@@ -148,10 +151,14 @@ while True:
 
         elif chance <= 95:
             print("You found an item!")
+
             found_item = random.choice(items)
+
             print(found_item["name"])
             print(found_item["buffs"])
-            inventory.update(found_item)
+
+            inventory.append(found_item)
+
             time.sleep(1.5)
 
         else:
@@ -174,30 +181,52 @@ while True:
 
         elif chance <= 99:
             print("You found an item!")
+
             found_item = random.choice(items)
+
             print(found_item["name"])
             print(found_item["buffs"])
-            inventory.update(found_item)
+
+            inventory.append(found_item)
+
             time.sleep(1.5)
 
         else:
             print("You found a treasure!")
             time.sleep(1.5)
 
-
+   
     # Inventory
 
     elif actions == "e":
 
+        clear_console()
+
         print("\n--- INVENTORY ---")
 
-        if len(inventory) == 0:
+        if not inventory:
             print("Your inventory is empty.")
-            time.sleep(1.5)
 
         else:
-                print(inventory)
-                
+            item_counts = {}
+
+            for item in inventory:
+                name = item["name"]
+
+                if name in item_counts:
+                    item_counts[name]["amount"] += 1
+
+                else:
+                    item_counts[name] = {
+                        "amount": 1,
+                        "buffs": item["buffs"]
+                    }
+
+            for name, data in item_counts.items():
+                print(f"{data['amount']}x {name} - {data['buffs']}")
+
+        input("\nPress Enter to return to the menu...")
+
 
     # Exit game
 
@@ -205,6 +234,7 @@ while True:
 
         print("You left the dungeon.")
         time.sleep(1.5)
+        clear_console()
         break
 
 
@@ -225,14 +255,3 @@ while True:
 # block
 # inventory
 # use item
-
-
-
-
-
-
-
-
-
-
-
